@@ -6,14 +6,17 @@ USER root
 
 # System-Pakete und nützliche Entwickler-Tools installieren
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    bat \
     build-essential \
-    make \
-	fzf \
-    jq \
     ca-certificates \
-	gh \
+    fzf \
+    gh \
     gnupg \
+    jq \
+    make \
     python3-pip \
+    sqlite3 \
+    tmux \
     && rm -rf /var/lib/apt/lists/*
 
 # Golang installieren (aktuelles Binary von go.dev)
@@ -28,6 +31,12 @@ RUN curl -sL https://github.com/pimalaya/himalaya/releases/download/v${HIMALAYA_
 
 # aws-cli für S3-Uploads
 RUN pip3 install --break-system-packages --root-user-action=ignore --no-cache-dir awscli
+
+# ── ddgs (DuckDuckGo Search) für Hermes web_search ──────────────────────────
+# Der Hermes Gateway läuft in /opt/hermes/.venv/ und braucht ddgs dort.
+# Das Basis-Image hat kein ensurepip in der venv, also installieren wir mit
+# pip3 --target direkt ins venv-site-packages (kein --break-system-packages nötig).
+RUN pip3 install --target=/opt/hermes/.venv/lib/python3.13/site-packages --no-cache-dir ddgs
 
 # Die entrypoint.sh vom Basis-Image erwartet root-Rechte für usermod + gosu.
 # Nicht auf hermes wechseln — das erledigt die entrypoint.sh zur Laufzeit!
