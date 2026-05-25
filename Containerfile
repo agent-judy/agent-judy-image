@@ -38,6 +38,9 @@ RUN pip3 install --break-system-packages --root-user-action=ignore --no-cache-di
 # pip3 --target direkt ins venv-site-packages (kein --break-system-packages nötig).
 RUN pip3 install --target=/opt/hermes/.venv/lib/python3.13/site-packages --no-cache-dir ddgs
 
+# PyMuPDF — PDF-Text-Extraktion (Postbank-Auszüge, Paperless-Dokumente, OCR)
+RUN pip3 install --break-system-packages --root-user-action=ignore --no-cache-dir pymupdf
+
 # Die entrypoint.sh vom Basis-Image erwartet root-Rechte für usermod + gosu.
 # Nicht auf hermes wechseln — das erledigt die entrypoint.sh zur Laufzeit!
 
